@@ -63,6 +63,10 @@ validation, and exit states.
   -- **Gates C1-C2 complete; later architecture unadmitted** private
   byte-preserving format seam plus independent oracle evidence, with opaque key
   ownership, suite identity, migration, and reviewed profiles still gated.
+- [Dev Container Development Environment](dev-container-development-environment.md)
+  -- **Parked** optional reproducible Linux contributor profile, deliberately
+  separate from production daemon/server OCI artifacts and native platform
+  qualification.
 
 ## Plan Requirements
 
