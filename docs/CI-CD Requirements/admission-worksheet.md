@@ -55,6 +55,21 @@ in the repository.
 | Ephemeral registration/destruction mechanism | TBD |
 | First probe run/job/commit | TBD |
 
+## K3s Fault-Laboratory Subject
+
+| Question | Recorded value |
+| --- | --- |
+| Topology manifest/version | TBD |
+| Control, worker, CI, fault-controller, and verifier roles | TBD |
+| K3s/container-runtime/CNI/CSI versions | TBD |
+| OCI registry and immutable image digest | TBD |
+| Node and storage failure domains | TBD |
+| Fault-controller authority and out-of-band control path | TBD |
+| Scenario corpus/version and seed-retention policy | TBD |
+| Independent verification command/artifact | TBD |
+| RPO/RTO observation format and retention | TBD |
+| Cleanup/reseed proof | TBD |
+
 ## Admission Tests
 
 | Test | Mac | Proxmox Linux | Evidence |
@@ -67,6 +82,10 @@ in the repository.
 | credentials absent after job | Not run | Not run | TBD |
 | rebuild/recreate returns known baseline | Not run | Not run | TBD |
 | runner can be revoked independently | Not run | Not run | TBD |
+
+K3s and destructive fault tests are not part of initial runner admission. Add
+a dated fault-laboratory admission record only after the separate topology,
+controller, and cleanup gates in the Proxmox requirements are satisfied.
 
 ## Admission Result
 

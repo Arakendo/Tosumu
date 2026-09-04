@@ -81,6 +81,69 @@ versioned topology whose requirements include:
 - no claim that Proxmox node separation proves independent production failure
   domains.
 
+### Candidate Laboratory Roles
+
+The first topology should assign roles explicitly rather than grow as a set of
+mutable multipurpose VMs. This is a candidate shape, not a claim that these
+VMs or the underlying NUCs are independent production failure domains:
+
+```text
+Proxmox cluster
+├── k3s-control-1
+├── k3s-worker-1
+├── k3s-worker-2
+├── linux-ci
+└── fault-controller / independent verifier
+
+Mac mini M4
+└── native macOS ARM64 and Apple-tooling lane
+```
+
+The fault controller and independent verifier must retain a control path that
+is outside the guest, node, network segment, storage attachment, or K3s
+component being disrupted. Build workers must not inherit fault-controller or
+Proxmox authority.
+
+### Staged Fault Corpus
+
+Admit fault classes incrementally and preserve the cluster plan's claim
+ladder. Early campaigns may include:
+
+1. process termination during commit, checkpoint, backup, and restore;
+2. graceful container termination, forced container kill, and pod replacement;
+3. VM pause, reset, shutdown, and reboot;
+4. K3s worker removal and control-plane unavailability;
+5. bounded disk exhaustion, unavailable storage, interrupted backup
+   publication, and deliberate stale-volume restoration;
+6. asymmetric latency, packet loss, and network partitions between named
+   nodes; and
+7. only after replication and fencing admission, delayed replicas, isolated
+   old authorities, promotion, rejoin, and failback schedules.
+
+Each campaign must say whether it exercises process recovery, pod replacement,
+node recovery, storage recovery, freshness detection, replication, promotion,
+or failover. Success at one level must not be reported as evidence for a
+stronger level.
+
+### Evidence For Each Fault Run
+
+In addition to the shared LAN-job record, retain:
+
+- topology manifest and immutable Tosumu/OCI build identities;
+- Proxmox node and VM aliases, guest boot IDs, K3s node identities, and the
+  relevant container-runtime, CNI, CSI, filesystem, and storage-provider
+  versions;
+- scenario identifier, randomized seed when applicable, injected target,
+  injection/recovery timestamps, and the exact fault-controller action;
+- database identity and committed generation before injection;
+- expected safe outcome, observed outcome, structured Tosumu diagnostics, and
+  independent post-recovery verification;
+- measured recovery time and any observed data-loss window; and
+- cleanup, reseed, detached-volume, and residual-resource results.
+
+“Works in the lab” is not a retained result unless the named subject, scenario,
+failure boundary, and independent observation can be reconstructed.
+
 ## Deferred Until Separately Admitted
 
 - privileged or host-networked repository workloads;
