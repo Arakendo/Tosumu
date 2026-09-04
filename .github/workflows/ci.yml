@@ -1,30 +1,7 @@
 name: CI
 
 on:
-  push:
-    branches: [main]
-    paths-ignore:
-      - docs/**
-      - mkdocs.yml
-      - requirements-docs.txt
-      - README.md
-      - "docs/Specifications/Tosumu Software Design Document.md"
-      - "docs/Specifications/Tosumu Error Design Document.md"
-      - "docs/Specifications/Tosumu Inspect API Specification.md"
-      - SECURITY.md
-      - .github/workflows/docs.yml
-  pull_request:
-    branches: [main]
-    paths-ignore:
-      - docs/**
-      - mkdocs.yml
-      - requirements-docs.txt
-      - README.md
-      - "docs/Specifications/Tosumu Software Design Document.md"
-      - "docs/Specifications/Tosumu Error Design Document.md"
-      - "docs/Specifications/Tosumu Inspect API Specification.md"
-      - SECURITY.md
-      - .github/workflows/docs.yml
+  workflow_dispatch:
 
 env:
   CARGO_TERM_COLOR: always

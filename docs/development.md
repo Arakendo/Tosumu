@@ -74,7 +74,9 @@ The repository includes a dedicated GitHub Pages workflow that builds the MkDocs
 
 That workflow is separate from the Rust CI workflow on purpose:
 
-- Rust CI checks build, lint, tests, and docs for the codebase
+- Rust CI checks build, lint, tests, and docs for the codebase when explicitly
+  dispatched from the GitHub Actions page. It does not run for every commit;
+  dispatch it when a change set is ready for hosted cross-platform evidence.
 - Pages deployment builds the public site
 
 ## Domain note
