@@ -37,6 +37,16 @@ pod, node, and volume failure. The long-term target is a credible replicated
 single-leader system whose acknowledged durability, promotion, and partition
 behavior are explicit and testable.
 
+Docker-compatible containers are a packaging and supervision mechanism for
+the host layers, not a fourth Tosumu storage mode. The embedded engine remains
+a library inside its consuming process. Once admitted, `tosumu-daemon` may run
+as a local IPC or sidecar container and `tosumu-server` may run as a network
+service container; both must wrap the same `tosumu-service` contract. The
+resulting OCI image is first exercised directly with Docker or Podman, then
+consumed unchanged by K3s through its container runtime. Containerization does
+not relax exclusive database ownership or turn a shared volume into a
+coordination protocol.
+
 This plan separates the claims that are often collapsed into "high
 availability":
 
@@ -427,6 +437,20 @@ changing local storage semantics.
 - [ ] Give each hosted operation an identity and externally observable terminal
       outcome consistent with AR-0008.
 - [ ] Compare embedded and hosted lifecycle behavior with the same fixture.
+- [ ] Define separate host entry points for a local `tosumu-daemon` IPC mode
+      and a network-facing `tosumu-server` mode without duplicating service or
+      storage semantics.
+- [ ] Add reproducible Docker/Podman construction of a versioned OCI image
+      using pinned build inputs, a minimal non-root runtime, and an explicit
+      supported architecture set.
+- [ ] Exercise daemon IPC through a mounted Unix-socket directory and server
+      access through a published loopback port using local container fixtures.
+- [ ] Define runtime database-volume, protector/key-secret, backup/export,
+      logging, signal, graceful-shutdown, and read-only-root-filesystem
+      contracts; secrets must not enter image layers.
+- [ ] Record image digest, source revision, toolchain/dependency identity, and
+      SBOM/provenance references without treating image construction as
+      platform qualification.
 
 #### Acceptance Criteria
 
@@ -434,13 +458,18 @@ changing local storage semantics.
 - [ ] A host cannot bypass public storage APIs or expose pager/WAL objects.
 - [ ] Malformed, oversized, unauthorized, cancelled, and interrupted requests
       fail explicitly.
+- [ ] Embedded, direct-host, and container-host fixtures produce equivalent
+      committed state and structured outcomes for the admitted operations.
+- [ ] Container stop and forced-kill tests recover to supported committed state,
+      and two containers cannot acquire writable authority over one database.
 - [ ] AR-0003 has enough evidence to accept, revise, or reject the service
       boundary.
 
 #### Exit Gate
 
-One supported service contract owns database lifecycle and can be hosted in a
-container without claiming replication.
+One supported service contract owns database lifecycle. The daemon and server
+host shapes have independently runnable OCI artifacts and local Docker/Podman
+evidence without claiming replication.
 
 ### Slice 2: K3s Single-Authority Recovery Baseline
 
@@ -449,6 +478,9 @@ copies.
 
 #### Deliverables
 
+- [ ] Deploy the same reviewed OCI image digest that passed the standalone
+      Docker/Podman host fixtures; do not rebuild a semantically different
+      K3s-only artifact.
 - [ ] Add reproducible K3s manifests or a chart for one Tosumu host.
 - [ ] Use an exclusive PVC; document local-path as single-node development only.
 - [ ] Select one multi-node CSI/block-storage topology and retain its attach,
@@ -470,6 +502,8 @@ copies.
 - [ ] Loss of the primary volume has a verified operator-driven restore path.
 - [ ] Two writable pods cannot reach the database through the supported
       deployment.
+- [ ] Image identity, runtime configuration, mounted storage, and supplied
+      secrets are inspectable without disclosing secret values.
 - [ ] Storage, host, and Tosumu failures remain distinguishable.
 
 #### Exit Gate

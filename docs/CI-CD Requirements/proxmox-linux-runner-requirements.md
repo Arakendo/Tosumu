@@ -68,6 +68,9 @@ must be recorded.
 Do not install K3s into the ordinary build template. Create a separate,
 versioned topology whose requirements include:
 
+- a named OCI registry and retention policy for images already exercised by
+  standalone Docker/Podman fixtures;
+- immutable image-digest selection rather than mutable deployment tags;
 - exact K3s/container-runtime/CNI/CSI versions and manifests;
 - one database authority per exclusive writable volume;
 - explicit node, storage, control-plane, network, clock, and power fault

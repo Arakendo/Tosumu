@@ -34,8 +34,11 @@ This page is the public roadmap summary. It is intentionally shorter than the re
 
 - prove one bounded service authority without changing embedded storage
   semantics
+- package the admitted daemon and network-server hosts as reproducible,
+  non-root OCI images; exercise them locally with Docker or Podman before K3s
 - deploy one writable K3s host with exclusive storage, verified offsite
-  backups, restore drills, and topology-specific RPO/RTO evidence
+  backups, restore drills, topology-specific RPO/RTO evidence, and the same
+  reviewed image pinned by digest
 - add observer and witness freshness evidence without treating witnesses as
   replicas or readiness as automatic failover
 - define a bounded evidence-export boundary for identity, generation,

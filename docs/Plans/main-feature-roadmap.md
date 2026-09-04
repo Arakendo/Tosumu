@@ -332,6 +332,14 @@ The staged work and stronger-level exclusions are retained in
 
 - [ ] Close the first service-authority review cycle with one bounded host
       experiment before stabilizing a remote contract.
+- [ ] Implement `tosumu-daemon` and `tosumu-server` as separate hosts over one
+      admitted `tosumu-service` contract.
+- [ ] Build versioned, non-root OCI artifacts reproducibly and exercise the
+      daemon over mounted Unix-socket IPC and the server over a published
+      loopback port with Docker or Podman.
+- [ ] Define database-volume, runtime-secret, backup/export, signal,
+      graceful-shutdown, image provenance, SBOM, and supported-architecture
+      contracts before treating a container as a deployable artifact.
 - [ ] **MVP+12a:** one writable K3s host with an exclusive PVC, bounded probes,
       verified offsite backup publication, and a rehearsed cold restore.
 - [ ] Record pod-restart, node-loss, volume-loss, and restore RPO/RTO evidence
@@ -340,6 +348,8 @@ The staged work and stronger-level exclusions are retained in
       freshness ownership before stabilizing their contracts.
 - [ ] Transport-neutral signed receipt and observer contracts above core.
 - [ ] `tosumu-server`, witness quorum service, and local observer process.
+- [ ] K3s deploys the same reviewed OCI image by immutable digest rather than
+      building or selecting a cluster-specific mutable image.
 - [ ] Reproducible K3s manifests or chart that keep witnesses in independent
       failure domains and never share one writable database file across pods.
 - [ ] Rollback/freshness disagreement injection and operational diagnostics.
@@ -356,6 +366,8 @@ The staged work and stronger-level exclusions are retained in
 - [ ] Witnesses audit identity/freshness and do not become database replicas or
       a hidden multi-writer consensus system.
 - [ ] Observer/server communication failure is explicit and bounded.
+- [ ] Embedded, direct-host, Docker/Podman, and K3s fixtures preserve the same
+      admitted storage outcomes and structured errors.
 - [ ] Readiness reflects unhealthy trust state without claiming automatic
       failover.
 - [ ] Core storage remains independent of Kubernetes and transport concerns.
