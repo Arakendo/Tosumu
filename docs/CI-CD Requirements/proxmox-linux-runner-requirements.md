@@ -47,6 +47,14 @@ must be recorded.
       reaper that reports before deletion.
 - [ ] Prevent concurrent jobs from reusing the same VM, disk, K3s namespace,
       port range, or fault-control identity.
+- [ ] Expose only versioned allowlisted operations with typed bounded
+      parameters; reject arbitrary command, API-path, target, and script
+      passthrough from repository jobs.
+- [ ] Resolve and audit exact VM, node, network, and storage targets before
+      mutation, then bind them to an expiring operation identity.
+- [ ] Prove that a controller restart, lost caller, expired lease, rejected
+      request, and partial action either restore the bounded fault or disable
+      further mutation for operator review.
 
 ## First Linux Admission Probe
 

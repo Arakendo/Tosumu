@@ -65,6 +65,11 @@ in the repository.
 | OCI registry and immutable image digest | TBD |
 | Node and storage failure domains | TBD |
 | Fault-controller authority and out-of-band control path | TBD |
+| Allowlisted scenario/API surface and parameter bounds | TBD |
+| Capability-specific controller identities | TBD |
+| Mutation lease/watchdog and cleanup-failure behavior | TBD |
+| Controller audit destination and tested-subject write exclusion | TBD |
+| Independent disable/revoke path | TBD |
 | Scenario corpus/version and seed-retention policy | TBD |
 | Independent verification command/artifact | TBD |
 | RPO/RTO observation format and retention | TBD |
@@ -82,6 +87,9 @@ in the repository.
 | credentials absent after job | Not run | Not run | TBD |
 | rebuild/recreate returns known baseline | Not run | Not run | TBD |
 | runner can be revoked independently | Not run | Not run | TBD |
+| arbitrary repository-supplied controller commands are rejected | N/A | Not run | TBD |
+| lost caller/controller restart reaches bounded cleanup or safe disable | N/A | Not run | TBD |
+| tested subject cannot rewrite controller audit evidence | N/A | Not run | TBD |
 
 K3s and destructive fault tests are not part of initial runner admission. Add
 a dated fault-laboratory admission record only after the separate topology,

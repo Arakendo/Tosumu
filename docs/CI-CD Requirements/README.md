@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Proposed infrastructure requirements; no LAN runner is admitted yet |
+| Status | Adopted admission baseline; no LAN runner or laboratory is admitted yet |
 | Owner | Build, release, and qualification infrastructure |
 | Scope | One Mac M4 mini and a Proxmox NUC cluster on a private LAN |
 | Related reviews | AR-0007, AR-0010, AR-0015, AR-0017 |
@@ -13,6 +13,11 @@
 This folder defines the minimum conditions for using private LAN machines as
 Tosumu build and qualification workers. It is a setup and admission record, not
 an assertion that a machine is trustworthy merely because it is self-hosted.
+
+These documents are the retained admission baseline. Adoption means future LAN
+workers and fault laboratories are evaluated against these requirements; it
+does not change any subject from `not_evaluated`, admit infrastructure, or
+establish a platform, durability, recovery, mobile, or replication claim.
 
 The proposed laboratory has two complementary roles:
 

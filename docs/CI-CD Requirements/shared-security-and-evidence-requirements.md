@@ -66,6 +66,36 @@ artifact store. Repository membership alone is not sufficient authority.
   pool, templates, networks, and storage.
 - Masking a value in logs is not proof that executed code could not read it.
 
+## Fault-Controller Authority
+
+The fault controller is a separate high-authority service boundary, not a
+general command runner and not an ordinary self-hosted Actions worker.
+
+- Repository jobs submit a versioned scenario identifier and bounded typed
+  parameters; they must not submit arbitrary shell, Proxmox API, network, or
+  storage commands.
+- A policy layer validates the scenario, exact targets, permitted actions,
+  duration, concurrency, expiry, and cleanup operation before any mutation.
+- Capability-specific identities should separate VM lifecycle, K3s lifecycle,
+  network disruption, and storage attachment wherever the infrastructure
+  permits. No single credential should default to cluster-wide administrator
+  authority.
+- Credentials must be short-lived or independently revocable and unavailable
+  to the tested guest, application container, repository checkout, and
+  ordinary build worker.
+- Every accepted and rejected request records actor class, scenario revision,
+  resolved targets, actions, timestamps, result, and cleanup outcome in a log
+  the tested subject cannot rewrite.
+- A bounded lease or watchdog restores temporary network, pause, and attachment
+  faults when the requesting job disappears. Cleanup failure disables further
+  mutations and requires operator review.
+- The controller must have an independently reachable disable/revoke path. Its
+  own compromise, outage, partial execution, and restart behavior belong in
+  the admission test corpus.
+
+Direct administrator credentials remain an operator break-glass mechanism and
+must not be translated into a reusable repository secret.
+
 ## Evidence Record For Every LAN Job
 
 Retain or print, without leaking secrets:
