@@ -7,7 +7,7 @@ $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 $target = "wasm32-unknown-unknown"
 $artifact = Join-Path $root "target\$target\$Profile\tosumu_inspection_wasm.wasm"
-$outDir = Join-Path $root "docs\overrides\js\inspection-wasm"
+$outDir = Join-Path $root "docs-site\overrides\js\inspection-wasm"
 
 Push-Location $root
 try {

@@ -4,13 +4,15 @@ on:
   push:
     branches: [main]
     paths:
-      - docs/**
+      - docs-site/**
+      - docs-git/Notes/dependency-*.json
+      - scripts/check-pages-artifact.py
       - mkdocs.yml
       - requirements-docs.txt
       - README.md
-      - "docs/Specifications/Tosumu Software Design Document.md"
-      - "docs/Specifications/Tosumu Error Design Document.md"
-      - "docs/Specifications/Tosumu Inspect API Specification.md"
+      - "docs-site/Specifications/Tosumu Software Design Document.md"
+      - "docs-site/Specifications/Tosumu Error Design Document.md"
+      - "docs-site/Specifications/Tosumu Inspect API Specification.md"
       - SECURITY.md
       - .github/workflows/docs.yml
   workflow_dispatch:
@@ -47,6 +49,8 @@ jobs:
           pip install -r requirements-docs.txt
       - name: Build MkDocs site
         run: mkdocs build --strict
+      - name: Audit publication artifact
+        run: python scripts/check-pages-artifact.py
       - name: Disable Jekyll processing
         run: |
           touch site/.nojekyll

@@ -15,9 +15,9 @@ Cargo.lock.bak
 
 # Reviewed, immutable browser-inspection fixtures. These are deliberately
 # published with the documentation site; real database artifacts remain ignored.
-!docs/overrides/fixtures/
-!docs/overrides/fixtures/*.tosumu
-!docs/overrides/fixtures/*.bin
+!docs-site/overrides/fixtures/
+!docs-site/overrides/fixtures/*.tosumu
+!docs-site/overrides/fixtures/*.bin
 
 # Fuzz artifacts
 /fuzz/target/
@@ -51,4 +51,5 @@ __pycache__/
 /.workbench/
 
 # Exploritory Conversations
-/docs/Conversations/
+/docs-git/Conversations/*
+!/docs-git/Conversations/README.md

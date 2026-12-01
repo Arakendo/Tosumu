@@ -16,7 +16,7 @@
 
 ## Threat model
 
-See `docs/Specifications/Tosumu Software Design Document.md §8.1` (in scope) and `docs/Specifications/Tosumu Software Design Document.md §8.10–8.11` (explicit non-goals and known limitations). In brief:
+See `docs-site/Specifications/Tosumu Software Design Document.md §8.1` (in scope) and `docs-site/Specifications/Tosumu Software Design Document.md §8.10–8.11` (explicit non-goals and known limitations). In brief:
 
 **In scope**
 
@@ -30,7 +30,7 @@ See `docs/Specifications/Tosumu Software Design Document.md §8.1` (in scope) an
 - Side channels (cache timing, power, microarchitectural).
 - Traffic analysis of file-modification patterns.
 - Plaintext recovery from OS swap, hibernation, or crash dumps.
-- Consistent multi-page rollback (acknowledged limitation; see `docs/Specifications/Tosumu Software Design Document.md §5.3`).
+- Consistent multi-page rollback (acknowledged limitation; see `docs-site/Specifications/Tosumu Software Design Document.md §5.3`).
 - Remote attestation, network key escrow, KMS integration.
 
 ## Authority and input boundaries
@@ -55,7 +55,7 @@ secret handling. Implemented and future adapters follow these rules:
 
 These rules do not claim process isolation, multi-tenant security, a stable
 authorization API, or an implemented remote-service policy. Those questions
-remain under `docs/Architectural Reviews/AR-0003-service-authority-and-host-modes.md`.
+remain under `docs-git/Architectural Reviews/AR-0003-service-authority-and-host-modes.md`.
 
 ## Reporting a vulnerability
 
@@ -76,7 +76,7 @@ Issues that will be taken seriously:
 
 - Bypass of AEAD verification.
 - Key leakage (in-memory or on-disk) outside the documented threat model.
-- AAD construction flaws that allow page swap / rollback / reorder beyond what `docs/Specifications/Tosumu Software Design Document.md` already calls out as known limitations.
+- AAD construction flaws that allow page swap / rollback / reorder beyond what `docs-site/Specifications/Tosumu Software Design Document.md` already calls out as known limitations.
 - Any cryptographic primitive misused against its documented constraints.
 
 Issues that are **expected behavior** and not bugs:

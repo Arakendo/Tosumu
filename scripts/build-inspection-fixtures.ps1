@@ -5,7 +5,7 @@ param(
 $ErrorActionPreference = "Stop"
 
 $repositoryRoot = Split-Path -Parent $PSScriptRoot
-$fixturesDirectory = Join-Path $repositoryRoot "docs\overrides\fixtures"
+$fixturesDirectory = Join-Path $repositoryRoot "docs-site\overrides\fixtures"
 $outputs = @(
     "inspection-header-fixture-v1.tosumu",
     "inspection-populated-fixture-v1.tosumu",

@@ -1,9 +1,9 @@
 param(
-    [string]$OutputPath = "docs/Notes/dependency-provenance-baseline-v1.json",
-    [string]$RiskPath = "docs/Notes/dependency-risk-classification-v1.json",
-    [string]$BuildReviewPath = "docs/Notes/dependency-build-script-review-v1.json",
-    [string]$ExecutableReviewPath = "docs/Notes/dependency-executable-input-review-v1.json",
-    [string]$ProcMacroReviewPath = "docs/Notes/dependency-proc-macro-runtime-review-v1.json",
+    [string]$OutputPath = "docs-git/Notes/dependency-provenance-baseline-v1.json",
+    [string]$RiskPath = "docs-git/Notes/dependency-risk-classification-v1.json",
+    [string]$BuildReviewPath = "docs-git/Notes/dependency-build-script-review-v1.json",
+    [string]$ExecutableReviewPath = "docs-git/Notes/dependency-executable-input-review-v1.json",
+    [string]$ProcMacroReviewPath = "docs-git/Notes/dependency-proc-macro-runtime-review-v1.json",
     [switch]$Check
 )
 

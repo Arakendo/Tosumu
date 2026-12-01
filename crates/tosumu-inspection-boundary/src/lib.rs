@@ -284,19 +284,19 @@ mod tests {
     fn reviewed_fixture(name: &str) -> &'static [u8] {
         match name {
             "fresh" => include_bytes!(
-                "../../../docs/overrides/fixtures/inspection-header-fixture-v1.tosumu"
+                "../../../docs-site/overrides/fixtures/inspection-header-fixture-v1.tosumu"
             ),
             "populated" => include_bytes!(
-                "../../../docs/overrides/fixtures/inspection-populated-fixture-v1.tosumu"
+                "../../../docs-site/overrides/fixtures/inspection-populated-fixture-v1.tosumu"
             ),
             "invalid_magic" => {
-                include_bytes!("../../../docs/overrides/fixtures/inspection-invalid-magic-v1.bin")
+                include_bytes!("../../../docs-site/overrides/fixtures/inspection-invalid-magic-v1.bin")
             }
             "truncated" => {
-                include_bytes!("../../../docs/overrides/fixtures/inspection-truncated-v1.bin")
+                include_bytes!("../../../docs-site/overrides/fixtures/inspection-truncated-v1.bin")
             }
             "newer_format" => {
-                include_bytes!("../../../docs/overrides/fixtures/inspection-newer-format-v1.bin")
+                include_bytes!("../../../docs-site/overrides/fixtures/inspection-newer-format-v1.bin")
             }
             _ => panic!("unknown reviewed inspection fixture: {name}"),
         }

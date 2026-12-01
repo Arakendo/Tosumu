@@ -1,6 +1,6 @@
 // Pager — page-level I/O with AEAD encryption/decryption.
 //
-// Source of truth: docs/Specifications/Tosumu Software Design Document.md §6.
+// Source of truth: docs-site/Specifications/Tosumu Software Design Document.md §6.
 //
 // The pager owns the file handle and the page_key. It exposes a
 // closure-based API (§28.9): the caller never holds a reference to

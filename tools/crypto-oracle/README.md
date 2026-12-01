@@ -20,6 +20,6 @@ keys, plaintext, ciphertext, MACs, or provider internals. Unknown corpus schema
 or format versions fail closed.
 
 The module pins Go 1.26.8 and exact module versions through `go.mod` and
-`go.sum`. See `docs/Notes/crypto-c2-oracle-provenance-v1.md` for the retained
+`go.sum`. See `docs-git/Notes/crypto-c2-oracle-provenance-v1.md` for the retained
 dependency and claim boundary.
 

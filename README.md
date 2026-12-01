@@ -14,7 +14,7 @@ SQL path are implemented. Format 3 now has committed generations, retained WAL,
 bounded reader pins, and generation-stable B+ tree reads. The supported
 `SharedKvStore` API exposes cloneable shared ownership, pinned KV read
 transactions, atomic write closures, and bounded connection diagnostics. See the
-[Main Feature Roadmap](docs/Plans/main-feature-roadmap.md) for the canonical
+[Main Feature Roadmap](docs-git/Plans/main-feature-roadmap.md) for the canonical
 delivery checklist.
 
 The initial shared API is deliberately synchronous and fail-fast. It does not
@@ -97,7 +97,7 @@ MSRV: Rust 1.75, edition 2021.
 | ChaCha20-Poly1305 | DEK wrap/unwrap |
 | HKDF-SHA256 (no Argon2id) | Recovery key → KEK |
 
-Full details: `docs/Specifications/Tosumu Software Design Document.md §8`.
+Full details: `docs-site/Specifications/Tosumu Software Design Document.md §8`.
 
 ## Fuzz targets
 
@@ -105,7 +105,7 @@ Six `cargo fuzz` targets in `fuzz/fuzz_targets/`: page decode, B+ tree ops, WAL 
 
 ## Roadmap
 
-See the [design document, §12](docs/Specifications/Tosumu%20Software%20Design%20Document.md) for milestone definitions and the [MVP+10 closure record](docs/Plans/mvp-10-benchmarks.md) for benchmark results and the native macOS run that closed the Unix VACUUM gate.
+See the [design document, §12](docs-site/Specifications/Tosumu%20Software%20Design%20Document.md) for milestone definitions and the [MVP+10 closure record](docs-git/Plans/mvp-10-benchmarks.md) for benchmark results and the native macOS run that closed the Unix VACUUM gate.
 
 ## License
 
@@ -120,8 +120,8 @@ Unless you explicitly state otherwise, any contribution intentionally submitted 
 
 ## Further reading
 
-- [`docs/Specifications/Tosumu Software Design Document.md`](docs/Specifications/Tosumu%20Software%20Design%20Document.md) — the design doc. Source of truth for all decisions.
-- [`docs/Specifications/Tosumu Error Design Document.md`](docs/Specifications/Tosumu%20Error%20Design%20Document.md) — structured error design, code/status model, and boundary-mapping plan.
-- [`docs/Specifications/Tosumu Inspect API Specification.md`](docs/Specifications/Tosumu%20Inspect%20API%20Specification.md) — machine-readable inspection contract for the TUI, harness, and future companion tools.
+- [`docs-site/Specifications/Tosumu Software Design Document.md`](docs-site/Specifications/Tosumu%20Software%20Design%20Document.md) — the design doc. Source of truth for all decisions.
+- [`docs-site/Specifications/Tosumu Error Design Document.md`](docs-site/Specifications/Tosumu%20Error%20Design%20Document.md) — structured error design, code/status model, and boundary-mapping plan.
+- [`docs-site/Specifications/Tosumu Inspect API Specification.md`](docs-site/Specifications/Tosumu%20Inspect%20API%20Specification.md) — machine-readable inspection contract for the TUI, harness, and future companion tools.
 - [`SECURITY.md`](SECURITY.md) — threat model summary and responsible disclosure.
-- [`docs/Specifications/Tosumu Reference Implementations.md`](docs/Specifications/Tosumu%20Reference%20Implementations.md) — reference implementations that informed the design.
+- [`docs-site/Specifications/Tosumu Reference Implementations.md`](docs-site/Specifications/Tosumu%20Reference%20Implementations.md) — reference implementations that informed the design.
