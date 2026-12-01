@@ -34,6 +34,7 @@ theme:
 
 nav:
   - Home: index.md
+  - Engineering Highlights: engineering-highlights.md
   - Getting Started: getting-started.md
   - Labs:
       - Inspection Boundary: labs/inspection-boundary.md

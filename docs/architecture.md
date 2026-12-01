@@ -70,16 +70,13 @@ This existing trust boundary is recorded by
 
 ## Concurrency direction
 
-Current direction:
+Within one process, readers of a shared store can hold a committed-generation
+snapshot while the writer commits later changes. A second cooperating writable
+open receives a busy error. The snapshot lifetime and writer-admission rules
+are described in [ADR-0006](ADR/ADR-0006-shared-kv-store-and-snapshot-transactions.md)
+and [ADR-0004](ADR/ADR-0004-cooperative-single-writer-admission.md).
 
-- single process
-- single writer
-- explicit locking and busy behavior
-
-Later direction on the roadmap:
-
-- multiple readers by snapshot/MVCC work
-- witness and observer deployment work in clustered environments
+Witnesses and observers for clustered deployments remain planned.
 
 What is not planned as a core identity change: a general-purpose multi-process network database.
 

@@ -16,8 +16,9 @@ This page is the public roadmap summary. It is intentionally shorter than the re
   stable ABI, general memory-safety proof, or mobile-support result
 - retain AR-0019's bounded copied command-batch evidence without calling it an
   interactive transaction or adding conditional/generation semantics
-- admit exact iOS/Android target, toolchain, dependency-closure, artifact, and
-  loader profiles before adding packaging dependencies or mobile claims
+- continue MVP+11 mobile embedding validation. The experimental C archive ran
+  in the iOS 18.5 simulator. Android has compile, link, and exported-symbol
+  evidence. Running the Android loader in an emulator is the next target.
 - advance [AR-0015](Architectural%20Reviews/AR-0015-native-replication-scope-authority-and-failure-model.md):
   define concrete failure domains, RPO/RTO hypotheses, authority epochs, and
   fencing requirements before native replication work
@@ -46,8 +47,6 @@ This page is the public roadmap summary. It is intentionally shorter than the re
   provenance without merging those claims
 - retain fail-fast writer admission and bounded snapshot/WAL pressure while the
   hosted authority and cancellation contracts are reviewed
-- insert a private crypto backend seam only after its ADR is admitted, preserving
-  exact current bytes and errors before any public provider contract
 
 ## Later
 

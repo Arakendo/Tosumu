@@ -105,7 +105,7 @@ architecture by themselves.
 
 | Plan | Lifecycle | Next action |
 | --- | --- | --- |
-| [Main Feature Roadmap](Plans/main-feature-roadmap.md) | Active | Plan plain single-column secondary indexes with atomic mutation and recovery evidence |
+| [Main Feature Roadmap](Plans/main-feature-roadmap.md) | MVP+10 complete, MVP+11 active | Exercise the experimental C library in an Android emulator |
 | [Initial SQL Layer](Plans/initial-sql-layer.md) | Completed baseline; retained | Resolve separately listed deferred SQL scope only through new evidence or a follow-up plan |
 | [Tosumu Command Language](Plans/tosumu-command-language.md) | Proposed | Complete Slice 0 evidence and retain AR-0001 ownership review |
 | [Documentation Lifecycle And Design Decomposition](Plans/documentation-lifecycle-and-design-decomposition.md) | Active | Apply metadata and separate current design from future proposals incrementally |
@@ -113,7 +113,7 @@ architecture by themselves.
 | [Core Source Unit Decomposition](Plans/core-source-unit-decomposition.md) | Completed | Maintain the behavior-preserving private-module boundaries and conservation evidence |
 | [Cluster Fault Tolerance And Replication](Plans/cluster-fault-tolerance-and-replication.md) | Proposed; admission required | Continue AR-0015 scope and authority evidence before native replication protocol work |
 | [High-Assurance Engineering And Evidence Export](Plans/high-assurance-engineering-and-evidence-export.md) | Slice 1 active; assurance claims not admitted | Classify and audit the initial `tosumu-core` critical dependency closure under AR-0010 |
-| [Cryptographic Provider Seam And Suite Agility](Plans/cryptographic-provider-seam-and-suite-agility.md) | Gate C1 admitted; later architecture not admitted | Implement ADR-0010 private format-v3 and entropy facades with full conservation evidence |
+| [Cryptographic Provider Seam And Suite Agility](Plans/cryptographic-provider-seam-and-suite-agility.md) | C1 and C2 complete | Retain format-v3 conservation tests and the independent Go oracle as later provider work proceeds through review |
 
 ## Change Requests
 

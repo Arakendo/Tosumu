@@ -12,7 +12,7 @@ The project does not treat inspection as an afterthought. The CLI, JSON inspect 
 
 ## Single writer
 
-The current model is one process and one writer. That simplifies correctness, file locking, and failure reporting. Multi-reader concurrency belongs later in the roadmap.
+Several readers in one process can each hold a stable view of the database while a writer commits new changes. A read transaction keeps the generation it opened with. A new transaction can see the later commit. A second cooperating writer receives a busy error.
 
 ## Authenticated pages
 

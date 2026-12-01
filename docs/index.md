@@ -3,12 +3,14 @@
     <p class="tosumu-eyebrow">Local storage / explicit evidence</p>
     <h1>Understand what the database believes.</h1>
     <p class="tosumu-lede">
-      Tosumu is an experimental, single-file database engine for embedders who
-      need durable local state without accepting an opaque storage boundary.
+      Tosumu is an experimental open-source embedded database written in Rust.
+      It began as a way to learn how databases work: how a write survives a
+      crash, how a reader keeps a consistent view, and what the engine can
+      tell you when stored bytes change.
     </p>
     <div class="tosumu-actions">
-      <a class="tosumu-button tosumu-button--primary" href="getting-started/">Start locally</a>
-      <a class="tosumu-button" href="architecture/">Inspect the architecture</a>
+      <a class="tosumu-button tosumu-button--primary" href="labs/inspection-boundary/">Try the inspection lab</a>
+      <a class="tosumu-button" href="engineering-highlights/">Engineering highlights</a>
     </div>
   </div>
 
@@ -62,6 +64,9 @@
 | --- | --- | --- |
 | Storage engine | Implemented | Page-based key/value storage with B+ tree lookup |
 | Recovery | Implemented | WAL-backed recovery with explicit diagnostics |
+| Shared access | Implemented | One cooperating writer, generation-pinned read snapshots, and conditional writes |
+| SQL | Implemented subset | Single-column secondary indexes maintained atomically with row changes |
+| Mobile embedding | Experimental | C caller exercised in an iOS simulator. Android emulator execution is pending. |
 | Authenticated storage | Experimental | Authenticated pages and key protection; not audited |
 | Inspection | Implemented | Read-only TUI and structured inspect output |
 | Tosumu Command Language | Experimental | Bounded command/query surface under active validation |
@@ -95,7 +100,7 @@ with [Concepts](concepts.md) for the model, then use
 This site explains Tosumu's current meaning. GitHub preserves the complete path
 by which that meaning was discovered.
 
-- [Specifications](Specifications/README.md) define normative and current contracts.
+- [Specifications](Specifications/README.md) identify the governing contracts and the informative implementation references.
 - [Accepted architecture decisions](ADR/README.md) record binding design constraints.
 - [Project governance](project-governance.md) explains document authority.
 - [Document status](document-status.md) separates current guidance, active
