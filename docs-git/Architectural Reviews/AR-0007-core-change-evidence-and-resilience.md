@@ -166,3 +166,7 @@ recovery guarantee.
   and expand the inventory before choosing a permanent policy location.
 - Resulting ADR or documentation change: none; the inventory remains an
   evidence note and the assurance document remains a non-authoritative plan.
+
+## Pending proposal
+
+[Draft ADR-0011](../ADR/ADR-0011-specification-conformance-corpora-and-fuzzing.md) proposes a scoped conformance evidence rule. Review it after the SQLite corpus trial and a retained fuzz run.

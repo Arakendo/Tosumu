@@ -71,6 +71,8 @@ validation, and exit states.
 - [Interactive website demos](interactive-website-demos.md) -- **Proposed** staged
   browser inspection experiments and recorded native storage findings.
 
+- [SQLite import and Tosumu file inspection workbench](sqlite-import-and-file-inspection-workbench.md) -- **Active representation probe** for native import, portable file exchange, and browser round trip.
+
 ## Plan Requirements
 
 A useful plan should include:

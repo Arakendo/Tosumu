@@ -1,0 +1,15 @@
+[package]
+name = "sqlite-to-tosumu"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+rusqlite = { version = "0.31", default-features = false, features = ["bundled"] }
+tempfile = "3"
+tosumu-sql = { path = "../../crates/tosumu-sql" }
