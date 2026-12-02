@@ -1,7 +1,82 @@
 const inspectionLab = document.querySelector("[data-tosumu-inspection-lab]");
 
 if (inspectionLab) {
+  setupSnapshotReplay(inspectionLab.querySelector(".tosumu-snapshot"));
   void setupInspectionLab(inspectionLab);
+}
+
+const backingReplay = document.querySelector("[data-backing-replay]");
+if (backingReplay) setupBackingReplay(backingReplay);
+
+function setupBackingReplay(form) {
+  const { route, prediction } = form.elements;
+  const list = form.querySelector("ol");
+  const status = form.querySelector('[role="status"]');
+  const next = form.querySelector('[type="submit"]');
+  function clear() {
+    list.replaceChildren();
+    status.textContent = "";
+    next.disabled = false;
+  }
+  form.addEventListener("reset", clear);
+  form.addEventListener("change", clear);
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const steps = form.querySelector(`template[data-route="${route.value}"]`).content.children;
+    const step = steps[list.children.length];
+    if (!step) return;
+    list.append(step.cloneNode(true));
+    next.disabled = list.children.length === steps.length;
+    const guess = prediction.value ? `Your prediction: ${prediction.value}. ` : "";
+    status.textContent = guess + `Step ${list.children.length} of ${steps.length}. ${step.textContent}`;
+  });
+  form.hidden = false;
+}
+
+function setupSnapshotReplay(form) {
+  const next = form.querySelector('[type="submit"]');
+  const list = form.querySelector("ol");
+  const status = form.querySelector('[role="status"]');
+  const prediction = form.elements.prediction;
+  let steps;
+  let revision = 0;
+  function reset() {
+    revision++;
+    list.replaceChildren();
+    status.textContent = "";
+    prediction.disabled = false;
+    next.disabled = false;
+  }
+  form.addEventListener("reset", reset);
+  reset();
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (next.disabled) return;
+    const current = revision;
+    next.disabled = true;
+    prediction.disabled = true;
+    try {
+      if (!steps) {
+        status.textContent = "Loading the recorded run…";
+        const response = await fetch("../../overrides/fixtures/snapshot-replay.txt");
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        const text = (await response.text()).trim();
+        if (current !== revision) return;
+        if (!text) throw new Error("empty recording");
+        steps = text.split(/\r?\n/);
+      }
+      const item = document.createElement("li");
+      item.textContent = steps[list.children.length];
+      list.append(item);
+      next.disabled = list.children.length === steps.length;
+      status.textContent = (prediction.value ? "Prediction: " + prediction.value + ". " : "") +
+        `Step ${list.children.length} of ${steps.length}. ${item.textContent}`;
+    } catch (error) {
+      if (current !== revision) return;
+      reset();
+      status.textContent = "Could not load the recording: " + error.message;
+    }
+  });
 }
 
 async function setupInspectionLab(inspectionLab) {
@@ -25,6 +100,10 @@ async function setupInspectionLab(inspectionLab) {
     const contract = await import("./tosumu-inspection-island-contract.js");
     const module = await import("./inspection-wasm/tosumu_inspection_wasm.js");
     await module.default();
+
+    contract.setupPrefixExperiment(inspectionLab.querySelector(".tosumu-prefix"), module.inspect_uploaded_bytes);
+    contract.setupComparison(inspectionLab.querySelector(".tosumu-compare"), module.inspect_uploaded_bytes);
+
 
     const render = (json) => {
       output.textContent = contract.renderInspectionResponse(json);
@@ -155,14 +234,7 @@ async function setupInspectionLab(inspectionLab) {
       setBusy(true);
       setStatus(`Fetching ${fixtureState.label} (${fixtureState.expectation}) into the Tosumu inspection boundary.`);
       try {
-        const response = await fetch(fixtureState.url);
-        if (!response.ok) {
-          throw new Error(`fixture request returned ${response.status}`);
-        }
-        const bytes = new Uint8Array(await response.arrayBuffer());
-        if (bytes.byteLength > contract.INSPECTION_BYTE_LIMIT) {
-          throw new Error("bundled fixture exceeds the browser inspection limit");
-        }
+        const bytes = await contract.fetchFixtureBytes(fixtureState.url);
         inspectBytes(bytes, fixtureState.label);
       } catch (error) {
         output.textContent = "The bundled fixture could not be loaded. Upload inspection remains available.";

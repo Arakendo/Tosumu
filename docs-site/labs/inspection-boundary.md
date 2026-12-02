@@ -1,5 +1,7 @@
 # Inspection Boundary Lab
 
+For a recorded storage-provider experiment, [replay RustEditor’s backing-resource replacement](../findings/stale-backing-resource.md#backing-title).
+
 This lab is a bounded browser consumer of the Tosumu inspection contract. It
 does not parse pages in JavaScript, unlock stores, or read paths from the host.
 It sends either a reviewed bundled byte fixture or an uploaded byte buffer to
@@ -22,6 +24,48 @@ are intentionally unavailable in this mode.
     remain in this browser session, and are never assigned a host path by the
     contract.</p>
   </header>
+  <form class="tosumu-compare" aria-labelledby="compare-title">
+    <h2 id="compare-title">Can a header identify the populated store?</h2>
+    <p>One fixture contains records. Predict what you can tell from the headers, then inspect both with Rust in your browser.</p>
+    <label for="store-prediction">Which store can the header identify as populated?</label>
+    <select id="store-prediction" name="prediction">
+      <option value="">Skip prediction</option>
+      <option>Store A</option><option>Store B</option><option>Both stores</option><option>Insufficient evidence</option>
+    </select>
+    <button type="submit" class="md-button" disabled>Compare stores</button>
+    <button type="reset" class="md-button">Reset</button>
+    <p role="status" data-compare-status></p>
+    <div data-compare-result></div>
+  </form>
+  <form class="tosumu-prefix" aria-labelledby="prefix-title">
+    <h2 id="prefix-title">How many bytes does the inspector need?</h2>
+    <p>Submit just the beginning of the fresh fixture. Try 4,095 bytes, then add one byte and compare the result.</p>
+    <label for="prefix-length">Bytes to submit</label>
+    <select id="prefix-length" name="lengthChoice">
+      <option value="full">Complete fixture</option><option>128</option><option>4095</option><option>4096</option>
+    </select>
+    <label for="prefix-prediction">What will the inspector return?</label>
+    <select id="prefix-prediction" name="prediction">
+      <option value="">Skip prediction</option><option>Header observation</option><option>Truncation error</option>
+    </select>
+    <button type="submit" class="md-button" disabled>Inspect prefix</button>
+    <button type="reset" class="md-button">Reset</button>
+    <p role="status"></p>
+    <details hidden><summary>View inspection response</summary><pre></pre></details>
+  </form>
+  <form class="tosumu-snapshot" aria-labelledby="snapshot-title">
+    <h2 id="snapshot-title">What does an open reader see after a write?</h2>
+    <p><strong>Recorded native run.</strong> Reader A opens while the value is blue. Reader B opens after a writer commits green. Predict their reads, then reveal the recorded operations one at a time.</p>
+    <label for="snapshot-prediction">What will A and B read?</label>
+    <select name="prediction" id="snapshot-prediction"><option value="">Skip prediction</option><option>Both blue</option><option>A blue, B green</option><option>Both green</option></select>
+    <button type="submit" class="md-button" disabled>Next step</button>
+    <button type="reset" class="md-button">Reset</button>
+    <ol aria-label="Revealed operations"></ol>
+    <p role="status"></p>
+    <details><summary>Reproduce the recording</summary>
+      <p>Storage engine revision <code>750519f</code>. From the repository root with the replay example present, run <code>cargo run --locked -p tosumu-core --example snapshot_replay</code>. The example creates a temporary database and prints each operation. <a href="../../overrides/fixtures/snapshot-replay.txt">Read the retained output</a>.</p>
+    </details>
+  </form>
   <div class="tosumu-inspection-fixtures" role="group" aria-label="Reviewed browser fixtures">
     <p>Reviewed boundary cases</p>
     <button type="button" data-tosumu-inspection-fixture data-tosumu-inspection-fixture-label="Fresh compatible store" data-tosumu-inspection-fixture-expectation="header observation" data-tosumu-inspection-fixture-url="../../overrides/fixtures/inspection-header-fixture-v1.tosumu" disabled>Fresh store</button>

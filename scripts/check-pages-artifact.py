@@ -23,6 +23,7 @@ routes = {
     for src in pages(config.nav)
 }
 runtime = {
+    "overrides/fixtures/snapshot-replay.txt",
     "CNAME", "overrides/css/extra.css",
     "overrides/js/tosumu-inspection-island.js",
     "overrides/js/tosumu-inspection-island-contract.js",

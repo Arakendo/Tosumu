@@ -1,0 +1,7 @@
+Commit blue. The database is at generation 4.
+Open reader A. Its snapshot is pinned to generation 4.
+Commit green and open reader B. Its snapshot is at generation 8.
+Reader A reads blue at generation 4.
+Reader B reads green at generation 8.
+Try writing red using the original generation. Applied: false.
+Read the committed value: green, generation 8.

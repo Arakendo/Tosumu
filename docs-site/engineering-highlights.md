@@ -40,7 +40,7 @@ stored bytes. The host also needs to know whether an open handle still owns
 the resource it is about to change. A third question arises after reopening
 an older authentic database: establishing freshness requires evidence that
 survives outside the restored state.
-[Read the experiment and its evidence](findings/stale-backing-resource.md).
+[Read the recorded consumer finding](findings/stale-backing-resource.md).
 
 ## Taking the Rust boundary to another language
 

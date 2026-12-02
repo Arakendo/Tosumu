@@ -1,6 +1,32 @@
 # When identical bytes leave a database handle stale
 
-What should happen if another component replaces a database underneath an open writer, but supplies exactly the same bytes? RustEditor tested this with Tosumu's main database and write-ahead log held in its in-memory Resource Space. A resource has an identity and a version as well as contents. Replacing it advances the version even when every byte matches.
+What should happen if another component replaces a database underneath an open writer, but supplies exactly the same bytes? RustEditor, a project currently in a private repository, tested this with Tosumu's main database and write-ahead log held in its in-memory Resource Space. A resource has an identity and a version as well as contents. Replacing it advances the version even when every byte matches.
+
+<form hidden data-backing-replay aria-labelledby="backing-title">
+  <h2 id="backing-title">Replay the replacement</h2>
+  <p><strong>Recorded consumer experiment.</strong> A database handle is open. Follow one replacement attempt from the RustEditor tests. The steps summarize the test outcomes described <a href="#evidence">below</a>.</p>
+  <label for="backing-path">How is the resource replaced?</label>
+  <select id="backing-path" name="route">
+    <option value="guarded">Through the host</option>
+    <option value="raw">Through direct resource access, using identical bytes</option>
+  </select>
+  <label for="backing-guess">Where do you expect a refusal?</label>
+  <select id="backing-guess" name="prediction">
+    <option value="">Skip prediction</option><option>At replacement</option><option>At the next database write</option><option>Neither operation</option>
+  </select>
+  <button class="md-button" type="submit">Reveal next step</button>
+  <button class="md-button" type="reset">Reset</button>
+  <ol aria-label="Recorded observations"></ol>
+  <p role="status"></p>
+  <template data-route="guarded">
+    <li>The host received a replacement request for a leased backing resource and returned Busy. The test made no database write attempt on this path.</li>
+  </template>
+  <template data-route="raw">
+    <li>Resource Space accepted a copy of the main resource’s own bytes at its current version. The test sampled the adapter’s write counter after replacement.</li>
+    <li>The consumer called db.put through the existing handle. Tosumu returned an I/O error carrying the adapter’s StaleBacking fault.</li>
+    <li>The consumer compared the write counter with its pre-put value. They were equal.</li>
+  </template>
+</form>
 
 ## What the consumer tested
 
@@ -24,6 +50,4 @@ Page authentication answers a different question about the bytes read by the pag
 
 The negative control is named `raw_resource_space_has_no_database_lease_but_adapter_detects_each_bypass`. Its companion test exercises the host's refusal while a handle is open. Both belong to RustEditor's experimental adapter.
 
-- [Consumer test source](https://github.com/Arakendo/RustEditor/blob/355d0e97ff29ac250e4ae7c96e03436569b2d353/experiments/resource-storage-probe/src/tests.rs)
-- [Experiment setup and scope](https://github.com/Arakendo/RustEditor/blob/355d0e97ff29ac250e4ae7c96e03436569b2d353/docs/evidence/tosumu-storage/resource-adapter/README.md)
-- [Retained native test output](https://github.com/Arakendo/RustEditor/blob/355d0e97ff29ac250e4ae7c96e03436569b2d353/docs/evidence/tosumu-storage/resource-adapter/adapter-tests.log)
+The test source, experiment setup, and native run log are retained in the private RustEditor repository at revision `355d0e97ff29`. The table above reports the observations from that run.

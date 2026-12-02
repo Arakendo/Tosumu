@@ -68,6 +68,9 @@ validation, and exit states.
   separate from production daemon/server OCI artifacts and native platform
   qualification.
 
+- [Interactive website demos](interactive-website-demos.md) -- **Proposed** staged
+  browser inspection experiments and recorded native storage findings.
+
 ## Plan Requirements
 
 A useful plan should include:

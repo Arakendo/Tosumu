@@ -290,15 +290,44 @@ mod tests {
                 "../../../docs-site/overrides/fixtures/inspection-populated-fixture-v1.tosumu"
             ),
             "invalid_magic" => {
-                include_bytes!("../../../docs-site/overrides/fixtures/inspection-invalid-magic-v1.bin")
+                include_bytes!(
+                    "../../../docs-site/overrides/fixtures/inspection-invalid-magic-v1.bin"
+                )
             }
             "truncated" => {
                 include_bytes!("../../../docs-site/overrides/fixtures/inspection-truncated-v1.bin")
             }
             "newer_format" => {
-                include_bytes!("../../../docs-site/overrides/fixtures/inspection-newer-format-v1.bin")
+                include_bytes!(
+                    "../../../docs-site/overrides/fixtures/inspection-newer-format-v1.bin"
+                )
             }
             _ => panic!("unknown reviewed inspection fixture: {name}"),
+        }
+    }
+
+    #[test]
+    fn fresh_fixture_prefixes_measure_the_header_boundary() {
+        let bytes = reviewed_fixture("fresh");
+        for length in [128, PAGE_SIZE - 1, PAGE_SIZE, bytes.len()] {
+            let response =
+                inspect_bytes(InspectionBytesRequest::with_default_limit(&bytes[..length]));
+            match response {
+                InspectionBytesResponse::Failure { error, .. } => {
+                    assert!(length < PAGE_SIZE);
+                    assert_eq!(error.code, "FILE_TRUNCATED");
+                    assert_eq!(
+                        error.message,
+                        format!("file is truncated: expected {PAGE_SIZE} bytes, found {length}")
+                    );
+                }
+                InspectionBytesResponse::Observation { observation, .. } => {
+                    assert!(length >= PAGE_SIZE);
+                    assert_eq!(observation.source.byte_count, length as u64);
+                    assert_eq!(observation.header.page_count, 2);
+                    assert_eq!(observation.verification.pages_checked, 0);
+                }
+            }
         }
     }
 
