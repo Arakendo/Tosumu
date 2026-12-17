@@ -1,0 +1,20 @@
+{
+  "origin": "https://github.com/lerocha/chinook-database/releases/download/v1.4.5/Chinook_Sqlite.sqlite",
+  "license": "https://github.com/lerocha/chinook-database/blob/v1.4.5/LICENSE.md",
+  "sha256": "bdf635be69850bd3be09c9a2dbeef7ddfb80036bd3ef3381383cd03b61e4a61a",
+  "profile": "Temporary native table probe, first-column INTEGER primary key, non-NULL supported typed cells",
+  "cases": [
+    {
+      "table": "Genre",
+      "exit": 0,
+      "stdout": "Verified 25 Genre rows after reopening a temporary Tosumu database.",
+      "stderr": ""
+    },
+    {
+      "table": "PlaylistTrack",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "composite primary keys are unsupported"
+    }
+  ]
+}

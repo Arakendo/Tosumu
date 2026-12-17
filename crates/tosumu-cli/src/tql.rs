@@ -323,6 +323,41 @@ mod tests {
         );
     }
 
+    // Literal expectations come from the TQL parser profile, independent of its constants.
+    #[test]
+    fn describe_key_limit_counts_utf8_bytes() {
+        for size in [1023, 1024, 1025] {
+            let key = format!("{}é", "k".repeat(size - 2));
+            let input = format!("DESCRIBE {key}");
+            let expected = if size <= 1024 {
+                Ok(TqlCommand::Describe { key })
+            } else {
+                Err(TqlParseError::KeyTooLarge {
+                    limit: 1024,
+                    actual: size,
+                })
+            };
+            assert_eq!(parse(&input), expected);
+        }
+    }
+
+    #[test]
+    fn command_byte_limit_includes_whitespace_and_utf8() {
+        for size in [4095, 4096, 4097] {
+            let prefix = "DESCRIBE é";
+            let input = format!("{prefix}{}", " ".repeat(size - prefix.len()));
+            let expected = if size <= 4096 {
+                Ok(TqlCommand::Describe { key: "é".into() })
+            } else {
+                Err(TqlParseError::InputTooLarge {
+                    limit: 4096,
+                    actual: size,
+                })
+            };
+            assert_eq!(parse(&input), expected);
+        }
+    }
+
     proptest! {
         #[test]
         fn parser_is_deterministic_and_never_panics_for_arbitrary_utf8(input in any::<String>()) {

@@ -53,3 +53,4 @@ __pycache__/
 # Exploritory Conversations
 /docs-git/Conversations/*
 !/docs-git/Conversations/README.md
+!/docs-git/Conversations/2026-12-02-tosumu-direction-and-maturity.md

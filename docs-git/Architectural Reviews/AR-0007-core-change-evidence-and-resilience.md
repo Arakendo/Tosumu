@@ -4,7 +4,7 @@
 | --- | --- |
 | Status | Incubating |
 | Opened | 2026-08-27 |
-| Last reviewed | 2026-09-03 |
+| Last reviewed | 2026-12-02 |
 | Scope | Core storage / adapters / cross-cutting engineering evidence |
 | Trigger | Storage, recovery, integrity, and adapter changes currently rely on several distributed validation rules without one proportional admission boundary |
 | Related ADRs | ADR-0001, ADR-0002, ADR-0003 |
@@ -167,6 +167,8 @@ recovery guarantee.
 - Resulting ADR or documentation change: none; the inventory remains an
   evidence note and the assurance document remains a non-authoritative plan.
 
-## Pending proposal
+### Cycle 3 -- 2026-12-02
 
-[Draft ADR-0011](../ADR/ADR-0011-specification-conformance-corpora-and-fuzzing.md) proposes a scoped conformance evidence rule. Review it after the SQLite corpus trial and a retained fuzz run.
+The [SQLite corpus trial](../Plans/sqlite-import-and-file-inspection-workbench.md#external-corpus-trial-2026-12-02) compared reopened typed cells for 25 source keys and separately exercised a schema refusal. The [TQL fuzz trial](../Notes/tql-parser-fuzz-conformance-trial.md) compared two parser invocations on the same UTF-8 input. Both benefited from stating the oracle and retaining the observed termination. Only the importer used an independent source of expected data. Its temporary destination leaves publication unexercised. The parser run left both grammar correctness and long-input behavior open.
+
+Disposition: retain the claim, input identity, oracle, result, and limitations as the common rule accepted in [ADR-0011](../../docs-site/ADR/ADR-0011-specification-conformance-corpora-and-fuzzing.md). Leave seed selection, mutation budgets, and runner commands with the subsystem. ADR-0011 was accepted on 2026-12-02 on the strength of these scoped trial results. AR-0007 remains Incubating for broader proportional-evidence questions. The Windows linker failure is a tooling follow-up with zero native fuzz executions.

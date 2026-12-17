@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Active, native representation probe |
+| Status | Active, single-table native export and local recipient handoff exercised |
 | Opened | 2026-12-02 |
 | Target | Native importer, read-only inspector, then a browser demo |
 | Owners | Import tooling, SQL layer, inspection adapters, and website |
@@ -30,6 +30,16 @@ Record a support matrix. For each case choose faithful representation or an expl
 
 The [native probe](../../tools/sqlite-to-tosumu/README.md) exercises a fixed integer-key, text, and blob projection through the public SQL API. Its local regression reopened both signed integer endpoints, empty values, embedded NUL and Unicode text, and a 20,000-byte blob from a WAL-mode source. It refused NULL in the text column and REAL in the blob column. General schema preflight, the remaining corpus, and publishing a portable file are open.
 
+### External corpus trial, 2026-12-02
+
+On native Windows, the [pinned Chinook v1.4.5 manifest](../../tools/sqlite-to-tosumu/corpus/chinook-v1.4.5.json) passed both expected outcomes. Genre returned 25 verified source-key lookups after reopening. PlaylistTrack exited with the composite-primary-key refusal during schema inspection, before creation of a temporary destination. The standalone SQLite file hash matched before and after the trial. The [replay command](../../tools/sqlite-to-tosumu/README.md) runs both cases against the original upstream artifact.
+
+The focused verifier control accepted the original integer and text values and rejected an integer changed by one and text replaced by a blob with identical bytes. The probe opens the destination in its temporary working directory. That initial trial exercised temporary destinations. The [separate fuzz-target trial](../Notes/tql-parser-fuzz-conformance-trial.md) records the companion ADR-0011 evidence.
+
+### Single-file native handoff, 2026-12-02
+
+The subsequent corpus replay published a fresh Genre file after checking a standalone copy against all 25 source keys. A separate native CLI process opened a renamed copy in an empty directory and returned Jazz for key 2. Composite-key refusal produced no output. Focused tests exercised empty-table publication, an existing destination, an orphan destination WAL and a cell refusal after an earlier supported row. This local Windows result covers the sentinel-protected native profile. Cross-platform publication, protected credentials, user-facing schema omission previews and browser row access remain open.
+
 ## What the recipient sees
 
 **Data view.** For a recognized import, show table and column names, typed values, paginated rows, and any preview limits. The report should identify which source objects were transferred or omitted. Evaluate retaining source schema metadata in the report as informational provenance. Mark source declarations separately from constraints or behaviors the destination actually enforces. Check the distinction with an omitted trigger and a composite key in the fixture.
@@ -52,3 +62,5 @@ Retain a reproducible synthetic SQLite fixture, generation command, source revis
 Start with the representation probe and the existing open-file path. The first useful release pairs the verified native SQLite importer with read-only browser inspection of its output. Use native tooling for row verification until the browser data view passes the handoff gate. Browser writing comes last. Describe portable single-file exchange only after the clean-directory test passes for the named protection and export profile. Track website presentation alongside the [interactive demo plan](interactive-website-demos.md).
 
 A later workbench could offer an optional `EvidenceBundle` export alongside the database. Revisit it when the [assurance plan](high-assurance-engineering-and-evidence-export.md) establishes an export contract that can tie observations to the inspected artifact and preserve their scope. The initial handoff requires only the advertised database export and any separately supplied unlock material.
+
+[AR-0020](<../Architectural Reviews/AR-0020-transfer-receipts-and-evidence-ownership.md>) incubates a narrower first experiment: retaining what the exporter observed while the SQLite snapshot and reopened destination were both available. Its clean-directory handoff adds an independent receipt check.

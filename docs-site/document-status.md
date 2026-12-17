@@ -72,6 +72,7 @@ specifications and accepted ADRs.
 | [ADR-0008: SQL-Owned Secondary Index Keyspaces](ADR/ADR-0008-sql-owned-secondary-index-keyspaces.md) | Accepted / binding |
 | [ADR-0009: Offline VACUUM Rebuild Publication](ADR/ADR-0009-offline-vacuum-rebuild-publication.md) | Accepted / binding |
 | [ADR-0010: Private Format-v3 Cryptographic Mechanism Seams](ADR/ADR-0010-private-format-v3-cryptographic-mechanism-seams.md) | Accepted / binding |
+| [ADR-0011 Specification Conformance Evidence from Corpora and Fuzzing](ADR/ADR-0011-specification-conformance-corpora-and-fuzzing.md) | Accepted / binding |
 
 ## Architectural Reviews
 

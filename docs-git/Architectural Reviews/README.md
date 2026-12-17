@@ -100,6 +100,8 @@ numbering. Copy `TEMPLATE.md` and add the record to this index.
   -- incubating a bounded, copied, one-shot foreign command batch without
   replacing the callback-scoped core write transaction.
 
+- [AR-0020: Evidence For Writes, Sync, And Transfers](AR-0020-transfer-receipts-and-evidence-ownership.md) -- incubating minimum operation evidence, missing-field policy, and transfer receipts.
+
 AR-0009, AR-0011, AR-0012, AR-0013, AR-0014, AR-0018, and the Gate C1 portion
 of AR-0016 are **Accepted** through their related ADRs. Other indexed reviews
 and unresolved portions are currently **Incubating**; none are rejected,
