@@ -18,4 +18,4 @@ unresolved ownership or compatibility question, open an Architectural Review.
 
 ## Active Requests
 
-None.
+- [KASEKI-001 · Conditional publication across independent revisions](Kaseki/kaseki-001-conditional-publication.md) — Accepted for development qualification. [Plan and results](Kaseki/kaseki-001-qualification.md)

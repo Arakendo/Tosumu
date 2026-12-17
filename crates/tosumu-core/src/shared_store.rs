@@ -158,6 +158,11 @@ impl SharedKvStore {
     /// to return a domain error that implements `From<TosumuError>`. Storage and
     /// commit failures are converted into that error; a callback error rolls
     /// back the staged transaction unchanged.
+    ///
+    /// Returning `Ok` enters commit even when the callback only read data and
+    /// can invalidate outstanding [`KvVersion`] tokens. To return a previously
+    /// stored receipt without committing, carry it in a distinct caller error
+    /// and translate only that variant to success after rollback.
     pub fn try_write<F, T, E>(&self, operation: F) -> std::result::Result<T, E>
     where
         F: FnOnce(&mut KvWriteTransaction<'_>) -> std::result::Result<T, E>,
