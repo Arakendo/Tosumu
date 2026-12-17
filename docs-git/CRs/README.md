@@ -16,6 +16,8 @@ unresolved ownership or compatibility question, open an Architectural Review.
   - [Provider baseline](Tokimu/tokimu-001-provider-baseline.md)
   - [Deterministic fixture](Tokimu/tokimu-001-fixture.md)
 
+- [KASEKI-001 · Conditional publication across independent revisions](Kaseki/kaseki-001-conditional-publication.md) — Closed after provider and consumer qualification. [Plan and results](Kaseki/kaseki-001-qualification.md)
+
 ## Active Requests
 
-- [KASEKI-001 · Conditional publication across independent revisions](Kaseki/kaseki-001-conditional-publication.md) — Accepted for development qualification. [Plan and results](Kaseki/kaseki-001-qualification.md)
+None.

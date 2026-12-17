@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Accepted for development qualification. [Plan and results](kaseki-001-qualification.md) |
+| Status | Closed after provider and consumer qualification. [Plan and results](kaseki-001-qualification.md) |
 | Requested by | Kaseki |
 | Opened | 2026-12-16 |
 | Target | Rust shared KV transaction documentation and regression suite |
@@ -93,3 +93,21 @@ and [ADR-0007](../../../docs-site/ADR/ADR-0007-database-generation-conditional-w
 [AR-0020](../../Architectural%20Reviews/AR-0020-transfer-receipts-and-evidence-ownership.md)
 tracks storage evidence separately. An application receipt records the
 submitted assessment and cannot independently attest to media durability.
+
+## Consumer closure · 2026-12-16
+
+Kaseki adopted the rollback-with-receipt recipe for identical single
+submissions that arrive after the initial read. Known retries still
+return directly from the read path. Refused publications roll back.
+The provider qualification is recorded at `a995fbd86bdf9e26198037f11212049a8ad343ea`.
+The consumer independently exercised its existing development pin
+`5371717dd4a7066430d5502e546d2d3b4daecdb8`.
+
+In Kaseki, with `KASEKI_TEST_TOSUMU=1`, run
+`python -m unittest python.tests.test_investigation.Investigation.test_publication_retry`.
+The stale-read control returned the original receipt and retained the later
+head. The storage control held generation and retained WAL bytes constant,
+allowed a second conditional writer and verified the reopened history.
+These checks concern one shared owner. The journal still uses one parent.
+The synthetic provider suite covers selective validation across multiple
+heads. No new provider API or storage format is required.
